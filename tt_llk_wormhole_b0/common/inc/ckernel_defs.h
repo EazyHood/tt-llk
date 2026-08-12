@@ -253,7 +253,8 @@ enum class BinaryOp : std::uint8_t
     RSHFT         = 7,
     LSHFT         = 8,
     LOGICAL_RSHFT = 9,
-    ADD_TOP_ROW   = 10
+    ADD_TOP_ROW   = 10,
+    LOGADDEXP     = 11
 };
 
 } // namespace ckernel

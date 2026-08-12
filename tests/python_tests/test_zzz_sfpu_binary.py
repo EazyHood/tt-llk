@@ -33,6 +33,7 @@ from helpers.utils import passed_test
         MathOperation.SfpuElwadd,
         MathOperation.SfpuElwsub,
         MathOperation.SfpuElwmul,
+        MathOperation.SfpuLogaddexp,
     ],
     dest_acc=[DestAccumulation.No, DestAccumulation.Yes],
 )
@@ -49,7 +50,12 @@ def test_sfpu_binary_float(
 
     if (
         TestConfig.CHIP_ARCH == ChipArchitecture.WORMHOLE
-        and mathop in [MathOperation.SfpuElwadd, MathOperation.SfpuElwmul]
+        and mathop
+        in [
+            MathOperation.SfpuElwadd,
+            MathOperation.SfpuElwmul,
+            MathOperation.SfpuLogaddexp,
+        ]
         and dest_acc == DestAccumulation.No
         and formats.input_format == DataFormat.Float32
     ):

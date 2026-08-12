@@ -2024,6 +2024,7 @@ class BinarySFPUGolden(EltwiseBinaryGolden):
                 MathOperation.SfpuElwadd: self._add,
                 MathOperation.SfpuElwsub: self._sub,
                 MathOperation.SfpuElwmul: self._mul,
+                MathOperation.SfpuLogaddexp: self._logaddexp,
                 MathOperation.SfpuXlogy: self._xlogy,
                 MathOperation.SfpuElwRightShift: self._right_shift,
                 MathOperation.SfpuElwLeftShift: self._left_shift,
@@ -2130,6 +2131,12 @@ class BinarySFPUGolden(EltwiseBinaryGolden):
         return result
 
     # Operation methods are covered by Eltwise Binary Golden
+    def _logaddexp(self, t1, t2):
+        # Compute in float32 for fidelity, then cast back to the working dtype.
+        # The kernel evaluates max(a, b) + log1p(exp(-|a - b|)), which stays finite
+        # for any finite pair; torch.logaddexp models the same contract.
+        return torch.logaddexp(t1.to(torch.float32), t2.to(torch.float32)).to(t1.dtype)
+
     def _xlogy(self, x, y):
         # Unable to model edge cases for Tensix behavior in golden.
         # Tensix shows inconsistent patterns in handling non-finite results for xlogy, depending on the input,

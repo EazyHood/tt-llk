@@ -216,6 +216,10 @@ void call_binary_sfpu_operation(const std::uint32_t dst_index_in0 = 0, const std
             _sfpu_binary_init_<APPROXIMATION_MODE, BINOP>();
             _calculate_sfpu_binary_<APPROXIMATION_MODE, BINOP, ITERATIONS>(dst_index_in0, dst_index_in1, dst_index_out);
             break;
+        case BinaryOp::LOGADDEXP:
+            _sfpu_logaddexp_init_<is_fp32_dest_acc_en>();
+            _calculate_sfpu_logaddexp_<APPROXIMATION_MODE, is_fp32_dest_acc_en, ITERATIONS>(dst_index_in0, dst_index_in1, dst_index_out);
+            break;
         case BinaryOp::RSHFT:
             _calculate_binary_right_shift_<APPROXIMATION_MODE, ITERATIONS, INT32, false>(dst_index_in0, dst_index_in1, dst_index_out);
             break;
