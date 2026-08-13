@@ -211,7 +211,8 @@ void run_kernel(RUNTIME_PARAMETERS params)
                         }
 
                         _llk_math_eltwise_binary_sfpu_start_<DST_SYNC_MODE>(/* dst_index */ block_tile);
-                        test_utils::call_binary_sfpu_operation<APPROX_MODE, SFPU_BINARY_OPERATION, ITERATIONS>((block_tile + 1) % MAX_TILES_DEST, formats.math);
+                        test_utils::call_binary_sfpu_operation<APPROX_MODE, is_fp32_dest_acc_en, SFPU_BINARY_OPERATION, ITERATIONS>(
+                            (block_tile + 1) % MAX_TILES_DEST, formats.math);
                         _llk_math_eltwise_binary_sfpu_done_();
                     }
                 }
@@ -238,7 +239,8 @@ void run_kernel(RUNTIME_PARAMETERS params)
 
                         // Start SFPU binary operation
                         _llk_math_eltwise_binary_sfpu_start_<DST_SYNC_MODE>(/* dst_index */ block_tile);
-                        test_utils::call_binary_sfpu_operation<APPROX_MODE, SFPU_BINARY_OPERATION, ITERATIONS>((block_tile + 1) % MAX_TILES_DEST, formats.math);
+                        test_utils::call_binary_sfpu_operation<APPROX_MODE, is_fp32_dest_acc_en, SFPU_BINARY_OPERATION, ITERATIONS>(
+                            (block_tile + 1) % MAX_TILES_DEST, formats.math);
                         _llk_math_eltwise_binary_sfpu_done_();
                     }
 

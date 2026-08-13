@@ -101,6 +101,7 @@ class BinarySfpu(Sfpu):
         stage = operation.stage_id
         op = f"ckernel::BinaryOp::{self.operation.cpp_enum_value}"
         approx_mode = self.approx_mode.cpp_enum_value
+        dest_acc = config.dest_acc.cpp_enum_value
         iterations = self.iterations
         src1 = self.dst_index_in0
         src2 = self.dst_index_in1
@@ -113,7 +114,7 @@ class BinarySfpu(Sfpu):
 
         return (
             f"    _llk_math_eltwise_binary_sfpu_start_<dest_sync{stage}>(0);\n"
-            f"    test_utils::call_binary_sfpu_operation<{approx_mode}, {op}, {iterations}, {format}>({src1}, {src2}, {dst});\n"
+            f"    test_utils::call_binary_sfpu_operation<{approx_mode}, {dest_acc}, {op}, {iterations}, {format}>({src1}, {src2}, {dst});\n"
             f"    _llk_math_eltwise_binary_sfpu_done_();\n"
         )
 
